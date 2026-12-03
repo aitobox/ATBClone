@@ -61,9 +61,9 @@ kbd {
   --md-default-fg-color--lightest: #e2e8f0;
 
   --md-default-bg-color: #ffffff;
-  --md-default-bg-color--light: #f8fafc;
-  --md-default-bg-color--lighter: #f1f5f9;
-  --md-default-bg-color--lightest: #e0f2fe;
+  --md-default-bg-color--light: rgba(248, 250, 252, 0.72);
+  --md-default-bg-color--lighter: rgba(241, 245, 249, 0.45);
+  --md-default-bg-color--lightest: rgba(224, 242, 254, 0.25);
 
   --md-typeset-color: #334155;
   --md-typeset-a-color: #0284c7;
@@ -95,8 +95,8 @@ kbd {
   --md-default-fg-color--lightest: #1e293b;
 
   --md-default-bg-color: #0b132b;
-  --md-default-bg-color--light: #111d3d;
-  --md-default-bg-color--lighter: #18284e;
+  --md-default-bg-color--light: rgba(11, 19, 43, 0.65);
+  --md-default-bg-color--lighter: rgba(17, 29, 61, 0.45);
   --md-default-bg-color--lightest: rgba(56, 189, 248, 0.1);
 
   --md-typeset-color: #cbd5e1;
@@ -133,17 +133,15 @@ body::before {
   height: 380px;
   background: radial-gradient(ellipse 90% 50% at 50% -10%, rgba(186, 230, 253, 0.4) 0%, rgba(224, 242, 254, 0.12) 50%, transparent 100%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
-[data-md-color-scheme="slate"] body::before {
+body[data-md-color-scheme="slate"]::before {
   background: radial-gradient(ellipse 90% 50% at 50% -10%, rgba(14, 165, 233, 0.18) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
 }
 
-.md-main {
-  position: relative;
-  z-index: 1;
-}
+/* Note: Do NOT set position/z-index on .md-main; creating a stacking context here
+   traps the fixed mobile .md-sidebar--primary drawer behind .md-overlay (z-index: 5). */
 
 /* --------------------------------------------------------------------------
    5. Apple Glassmorphic Header
@@ -157,7 +155,7 @@ body::before {
   color: var(--md-default-fg-color);
   position: sticky;
   top: 0;
-  z-index: 100;
+  /* Keep Zensical's default z-index (4) so mobile .md-overlay & .md-sidebar--primary (5) sit above the header */
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -427,16 +425,16 @@ body::before {
 }
 
 @media (max-width: 600px) {
-  .atb-header-appstore span,
-  .atb-header-action span,
-  .atb-lang-current {
+  .md-header .atb-header-appstore span,
+  .md-header .atb-header-action span,
+  .md-header .atb-lang-current {
     display: none;
   }
-  .atb-header-appstore,
-  .atb-header-action {
+  .md-header .atb-header-appstore,
+  .md-header .atb-header-action {
     padding: 0.35rem 0.45rem !important;
   }
-  .atb-lang-summary {
+  .md-header .atb-lang-summary {
     padding: 0.35rem 0.5rem !important;
   }
 }
@@ -777,6 +775,18 @@ kbd {
 /* --------------------------------------------------------------------------
    15. Mobile Drawer & Header Actions in Drawer
    -------------------------------------------------------------------------- */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--atb-header-border);
+  }
+
+  [data-md-color-scheme="slate"] .md-sidebar--primary {
+    background-color: rgba(17, 29, 61, 0.94);
+    border: 1px solid var(--atb-header-border);
+  }
+}
+
 .md-nav__source .atb-header-actions {
   padding: 0.75rem 1rem;
   display: flex;

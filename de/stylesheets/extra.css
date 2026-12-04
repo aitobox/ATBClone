@@ -741,7 +741,13 @@ kbd {
   margin-top: 0.5rem;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.85rem;
+}
+
+.atb-footer-copyright {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
 }
 
 .atb-footer-custom-links a {

@@ -6,6 +6,7 @@ repo_url         = "https://github.com/aitobox/ATBClone"
 repo_name        = "aitobox/ATBClone"
 docs_dir         = "es"
 site_dir         = "site/es"
+copyright        = '© 2026 <a href="https://aitobox.com/" target="_blank" rel="noopener">AIToBox.com</a> All rights reserved.'
 
 extra_javascript = [
   "javascripts/language-detector.js",
@@ -60,9 +61,8 @@ alternate = [
 download_url = "https://storage.aitobox.com/@s/atbcenter/ATBClone"
 forum_url = "https://github.com/aitobox/ATBClone/issues"
 footer_links = [
-  { text = "GitHub Releases", url = "https://github.com/aitobox/ATBClone/releases" },
-  { text = "ATBCmder", url = "https://cmder.aitobox.com" },
-  { text = "Reportar problemas y sugerencias", url = "https://github.com/aitobox/ATBClone/issues" }
+  { text = "Reportar problemas y sugerencias", url = "https://github.com/aitobox/ATBClone/issues" },
+  { text = "GitHub Releases", url = "https://github.com/aitobox/ATBClone/releases" }
 ]
 
 [project.markdown_extensions]
